@@ -6,7 +6,7 @@ macOS 手动桌面预览请参见 [macOS 指南](docs/macos-desktop.md)，Androi
 本文适用于可信的长期在线 Linux 主机（`x86_64` 或 `aarch64`，`GLIBC >= 2.28`）。程序为一次性任务，不需要常驻 Web 服务；systemd timer 在北京时间 21:10、21:29、21:45 调度，后续运行会识别已签到状态。units 设置 `AccuracySec=30s`，不承诺精确到秒；主机关机、网络异常或学校服务不可用仍可能导致漏签。
 
 > [!IMPORTANT]
-> **v3.0.0 起默认采用官方编译的 Rust 原生二进制发行包**，不再需要目标服务器安装 Python、`uv` 或虚拟环境。只使用 [Maximora-byte/swu-checkin](https://github.com/Maximora-byte/swu-checkin) 同一稳定 tag 的发行压缩包与校验清单，不要混用第三方 fork 或不同版本的单元文件。
+> **v3.0.0 起默认采用官方编译的 Rust 原生二进制发行包**，不再需要目标服务器安装 Python、`uv` 或虚拟环境。只使用 [matchallcode/swu-checkin](https://github.com/matchallcode/swu-checkin) 同一稳定 tag 的发行压缩包与校验清单，不要混用第三方 fork 或不同版本的单元文件。
 
 启用自动任务表示允许以后按时正式提交，不会每次再确认。程序优先使用学校提供的寝室坐标。学校只返回地址时，程序按校区和楼栋匹配地图结果，或使用此前验证的坐标；这些来源均不能证明本人实际位置。仅在能确保每次运行都符合学校规则时启用，不符合时提前停用。
 
@@ -48,13 +48,13 @@ sudo install -d -m 0700 -o root -g root /etc/swu-checkin
 
 ## 2. 下载、校验并安装 Rust 原生发行包
 
-从 [Releases](https://github.com/Maximora-byte/swu-checkin/releases) 确认最新稳定 tag（如 `v3.1.1`），在服务器执行：
+从 [Releases](https://github.com/matchallcode/swu-checkin/releases) 确认最新稳定 tag（如 `v3.1.1`），在服务器执行：
 
 ```bash
 release_tag="v3.1.1"
 arch="$(uname -m)"      # x86_64 或 aarch64
 variant="with-ocr"      # 或 no-ocr
-base_url="https://github.com/Maximora-byte/swu-checkin/releases/download/${release_tag}"
+base_url="https://github.com/matchallcode/swu-checkin/releases/download/${release_tag}"
 stage="$(mktemp -d)"
 
 curl -fsSL -o "${stage}/SHA256SUMS.txt" "${base_url}/SHA256SUMS.txt"
@@ -238,4 +238,4 @@ sudo swu-checkin-set-credentials --sync-notify
 - 停用调度：`sudo systemctl disable --now swu-checkin.timer` / `swu-checkin-notify.timer`
 - unit 启动失败：检查 `/opt/swu-checkin-rust` symlink、二进制权限（`0755`）与 `credentials.env`（`0600 root:root`）
 - 提示运行锁：已有正式实例在运行，等待退出，不要删除活跃 `checkin.lock`
-- 更多排障见 [故障排查](docs/troubleshooting.md)，问题反馈请附版本号、状态码与脱敏日志提交至 [Issues](https://github.com/Maximora-byte/swu-checkin/issues)。
+- 更多排障见 [故障排查](docs/troubleshooting.md)，问题反馈请附版本号、状态码与脱敏日志提交至 [Issues](https://github.com/matchallcode/swu-checkin/issues)。

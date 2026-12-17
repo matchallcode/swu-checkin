@@ -2,11 +2,11 @@
 
 ## 维护者
 
-`Maximora-byte/swu-checkin` 由 [MatchAll（@Maximora-byte）](https://github.com/Maximora-byte) 独立维护。
+`matchallcode/swu-checkin` 由 [MatchAll（@matchallcode）](https://github.com/matchallcode) 独立维护。
 
-- 权威仓库：<https://github.com/Maximora-byte/swu-checkin>
-- Issue：<https://github.com/Maximora-byte/swu-checkin/issues>
-- Pull Request：<https://github.com/Maximora-byte/swu-checkin/pulls>
+- 权威仓库：<https://github.com/matchallcode/swu-checkin>
+- Issue：<https://github.com/matchallcode/swu-checkin/issues>
+- Pull Request：<https://github.com/matchallcode/swu-checkin/pulls>
 
 本仓库源自 [Sorynthia/swu-checkin](https://github.com/Sorynthia/swu-checkin)。原项目及其作者继续按 MIT 许可证获得署名。独立维护表示本 fork 有自己的路线、审查、发布、部署说明和支持边界，并不表示 fork 维护者是上游代码的原始作者。
 

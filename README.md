@@ -1,13 +1,13 @@
 # SWU 查寝打卡（MatchAll 独立维护版 · `v3.1.1` Rust 原生版）
 
-[![CI](https://github.com/Maximora-byte/swu-checkin/actions/workflows/ci.yml/badge.svg)](https://github.com/Maximora-byte/swu-checkin/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Maximora-byte/swu-checkin)](https://github.com/Maximora-byte/swu-checkin/releases/latest)
-[![License](https://img.shields.io/github/license/Maximora-byte/swu-checkin)](LICENSE)
+[![CI](https://github.com/matchallcode/swu-checkin/actions/workflows/ci.yml/badge.svg)](https://github.com/matchallcode/swu-checkin/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/matchallcode/swu-checkin)](https://github.com/matchallcode/swu-checkin/releases/latest)
+[![License](https://img.shields.io/github/license/matchallcode/swu-checkin)](LICENSE)
 
 西南大学钉钉查寝工具，现已正式切换为 **Rust 原生跨平台工作区（`v3.1.1`，Android `2.0.3`）**：涵盖独立 Linux/macOS/Windows CLI 与通知器、Slint 原生 Windows 桌面版 / macOS 桌面预览版、UniFFI 原生 Android 手动客户端、Linux systemd timer 与 GitHub Actions 自动调度。全端共用严格 `Fail-Closed` 的认证与签到业务核心，安装包体积相比原 Python 基线缩减 **80%–88%**。
 
 > [!IMPORTANT]
-> 这是由 [MatchAll](https://github.com/Maximora-byte) 独立维护的非官方社区项目，源自 [Sorynthia/swu-checkin](https://github.com/Sorynthia/swu-checkin)。MatchAll 自有源码、原创应用标志和界面线条图标采用非商业许可（根 [`LICENSE`](LICENSE)），桌面端 UI（仅 `crates/swu-desktop`）采用 `Slint Royalty-free 2.0`，上游与三方依赖保留各自开源许可。路线、发布和支持均由当前仓库独立负责；它不代表西南大学、钉钉或原上游作者。
+> 这是由 [MatchAll](https://github.com/matchallcode) 独立维护的非官方社区项目，源自 [Sorynthia/swu-checkin](https://github.com/Sorynthia/swu-checkin)。MatchAll 自有源码、原创应用标志和界面线条图标采用非商业许可（根 [`LICENSE`](LICENSE)），桌面端 UI（仅 `crates/swu-desktop`）采用 `Slint Royalty-free 2.0`，上游与三方依赖保留各自开源许可。路线、发布和支持均由当前仓库独立负责；它不代表西南大学、钉钉或原上游作者。
 
 ---
 
@@ -35,7 +35,7 @@
 
 ## 版本与下载
 
-当前源码与最新正式版为 **`v3.1.1 · MatchAll`**（Android **`2.0.3 / versionCode=14`**），下载见 **[Latest Release](https://github.com/Maximora-byte/swu-checkin/releases/latest)**，完整变更与修复细节见 **[v3.1.1 发布说明](docs/releases/v3.1.1.md)**、[v3.1.0 发布说明](docs/releases/v3.1.0.md)、[v3.0.1 发布说明](docs/releases/v3.0.1.md) 与 [v3.0.0 发布说明](docs/releases/v3.0.0.md)。末代 Python 实现与历史脚本已归档至分支 `archive/python-v2.4.1` 与标签 [`v2.4.1`](https://github.com/Maximora-byte/swu-checkin/releases/tag/v2.4.1)（连同 `rust-v2.4.1-pre.1` 作为历史/回滚归档保留）。
+当前源码与最新正式版为 **`v3.1.1 · MatchAll`**（Android **`2.0.3 / versionCode=14`**），下载见 **[Latest Release](https://github.com/matchallcode/swu-checkin/releases/latest)**，完整变更与修复细节见 **[v3.1.1 发布说明](docs/releases/v3.1.1.md)**、[v3.1.0 发布说明](docs/releases/v3.1.0.md)、[v3.0.1 发布说明](docs/releases/v3.0.1.md) 与 [v3.0.0 发布说明](docs/releases/v3.0.0.md)。末代 Python 实现与历史脚本已归档至分支 `archive/python-v2.4.1` 与标签 [`v2.4.1`](https://github.com/matchallcode/swu-checkin/releases/tag/v2.4.1)（连同 `rust-v2.4.1-pre.1` 作为历史/回滚归档保留）。
 
 | 平台 | 推荐下载文件名 | 说明 |
 | --- | --- | --- |
@@ -135,5 +135,5 @@ uv lock --check
 
 ## 支持、署名与许可证
 
-- 权威仓库：[Maximora-byte/swu-checkin](https://github.com/Maximora-byte/swu-checkin)
-- 版本发布：[GitHub Releases](https://github.com/Maximora-byte/swu-checkin/releases)
+- 权威仓库：[matchallcode/swu-checkin](https://github.com/matchallcode/swu-checkin)
+- 版本发布：[GitHub Releases](https://github.com/matchallcode/swu-checkin/releases)

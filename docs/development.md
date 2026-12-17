@@ -4,7 +4,7 @@
 
 ## 1. 版本与分发边界
 
-当前源码面向 [`v3.1.1`](https://github.com/Maximora-byte/swu-checkin/releases/tag/v3.1.1)，开发者为 **MatchAll**，所有代码、分发包与 CI/CD 流水线已全面切换为**原生 Rust 工作区**：Rust CLI / Windows Desktop / macOS Desktop（含 `pyproject.toml` 工具元数据）统一为 **3.1.1**（`channel = "stable"`），Android 客户端为 **2.0.3 / versionCode=14**（UniFFI 原生绑定）。末代 Python 基线已在分支 `archive/python-v2.4.1` 与标签 [`v2.4.1`](https://github.com/Maximora-byte/swu-checkin/releases/tag/v2.4.1) 完整归档，`main` 仅保留 Rust 工作区与轻量 Python CI/发布工具。见 [v3.1.1 发布说明](releases/v3.1.1.md)、[v3.1.0 发布说明](releases/v3.1.0.md)、[v3.0.1 发布说明](releases/v3.0.1.md) 与 [Rust 迁移切换计划](releases/rust-cutover-plan.md)。实际最新公开版以 [Latest Release](https://github.com/Maximora-byte/swu-checkin/releases/latest) 为准，版本 PR、tag 和草稿均不代表已经公开。
+当前源码面向 [`v3.1.1`](https://github.com/matchallcode/swu-checkin/releases/tag/v3.1.1)，开发者为 **MatchAll**，所有代码、分发包与 CI/CD 流水线已全面切换为**原生 Rust 工作区**：Rust CLI / Windows Desktop / macOS Desktop（含 `pyproject.toml` 工具元数据）统一为 **3.1.1**（`channel = "stable"`），Android 客户端为 **2.0.3 / versionCode=14**（UniFFI 原生绑定）。末代 Python 基线已在分支 `archive/python-v2.4.1` 与标签 [`v2.4.1`](https://github.com/matchallcode/swu-checkin/releases/tag/v2.4.1) 完整归档，`main` 仅保留 Rust 工作区与轻量 Python CI/发布工具。见 [v3.1.1 发布说明](releases/v3.1.1.md)、[v3.1.0 发布说明](releases/v3.1.0.md)、[v3.0.1 发布说明](releases/v3.0.1.md) 与 [Rust 迁移切换计划](releases/rust-cutover-plan.md)。实际最新公开版以 [Latest Release](https://github.com/matchallcode/swu-checkin/releases/latest) 为准，版本 PR、tag 和草稿均不代表已经公开。
 
 - `Cargo.toml`、`Cargo.lock`、`pyproject.toml` 与 `uv.lock` 的项目版本同步为 **3.1.1**；Android 独立版本为 **2.0.3 / versionCode=14**。
 - Windows 安装器 Publisher、EXE 公司信息与 Slint 窗口，Android 使用说明/清单，以及 macOS 应用信息均显示 **MatchAll**。

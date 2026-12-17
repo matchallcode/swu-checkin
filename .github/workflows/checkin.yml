@@ -60,7 +60,7 @@ jobs:
       - name: 下载并校验 Rust CLI 发行包
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_RELEASE_REPO: ${{ vars.SWU_RUST_CLI_REPO || 'Maximora-byte/swu-checkin' }}
+          GH_RELEASE_REPO: ${{ vars.SWU_RUST_CLI_REPO || 'matchallcode/swu-checkin' }}
           INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
           VAR_RELEASE_TAG: ${{ vars.SWU_RUST_CLI_TAG }}
           CLI_VARIANT: ${{ inputs.variant || 'with-ocr' }}

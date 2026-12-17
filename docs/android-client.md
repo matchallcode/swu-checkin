@@ -4,9 +4,9 @@ Android 客户端已从 **Chaquopy/CPython 全面迁移至 Rust UniFFI 原生桥
 
 ## 安装与使用
 
-最低 Android 7.0 / API 24，仅支持 `arm64-v8a` 和 `x86_64` 的 64 位设备（双 ABI `libswu_android_ffi.so` 均按 16 KB ELF 页对齐构建）。开发者为 **MatchAll**，当前版本 **`2.0.3 / versionCode=14`**，正式 APK 为 `SWUCheckin-2.0.3-android.apk`，见 **[v3.1.1](https://github.com/Maximora-byte/swu-checkin/releases/tag/v3.1.1)**。正式包名 `io.github.maximorabyte.swucheckin`、持久证书与 `SecureAccountStore` 均保持连续，**可由旧版 `1.1.4` / `2.0.0` / `2.0.1` / `2.0.2` 同持久证书直接覆盖升级并保留既有加密保存账号**。
+最低 Android 7.0 / API 24，仅支持 `arm64-v8a` 和 `x86_64` 的 64 位设备（双 ABI `libswu_android_ffi.so` 均按 16 KB ELF 页对齐构建）。开发者为 **MatchAll**，当前版本 **`2.0.3 / versionCode=14`**，正式 APK 为 `SWUCheckin-2.0.3-android.apk`，见 **[v3.1.1](https://github.com/matchallcode/swu-checkin/releases/tag/v3.1.1)**。正式包名 `io.github.maximorabyte.swucheckin`、持久证书与 `SecureAccountStore` 均保持连续，**可由旧版 `1.1.4` / `2.0.0` / `2.0.1` / `2.0.2` 同持久证书直接覆盖升级并保留既有加密保存账号**。
 
-云端 [Android 工作流](https://github.com/Maximora-byte/swu-checkin/actions/workflows/android-feasibility.yml)继续提供保留 14 天的 debug 验证 artifact。`app-debug.apk` 使用 `.feasibility` 包名与临时 debug 证书，版本带 `-debug`；测试 APK 只供开发验收，日常使用不用安装。正式持久化签名发行包 `SWUCheckin-2.0.3-android.apk` 在受保护本机环境以 Rust release 剖面（禁用 `synthetic-test`）构筑并附带来源与验证报告，不由 CI debug artifact 自动冒充。
+云端 [Android 工作流](https://github.com/matchallcode/swu-checkin/actions/workflows/android-feasibility.yml)继续提供保留 14 天的 debug 验证 artifact。`app-debug.apk` 使用 `.feasibility` 包名与临时 debug 证书，版本带 `-debug`；测试 APK 只供开发验收，日常使用不用安装。正式持久化签名发行包 `SWUCheckin-2.0.3-android.apk` 在受保护本机环境以 Rust release 剖面（禁用 `synthetic-test`）构筑并附带来源与验证报告，不由 CI debug artifact 自动冒充。
 
 APK 内保留项目许可、Rust crate 版权原文（无 Chaquopy/Python/OCR/ONNX）、NDK/LLVM 与 Maven 依赖及逐文件许可清单；当前发行与校验见 [v3.1.1](releases/v3.1.1.md)，历史说明和验收文件保留原始来源。仓库不提交 APK、私钥或密码。
 
@@ -85,11 +85,11 @@ Windows 本机准备好官方工具链后，在仓库根目录执行：
 - 对应测试包 SHA256：`838f6b188e9e3acee60e847089404a8e2221a14e1e6d21482f8aa99a37642153`
 - 公开证书 SHA256：`77ad72b44323fa7917470442e21fb258b5b8bc8a367e87c83ba6fa22d08f811a`
 
-最终包的逐行测试身份、报告摘要及字节哈希见 [最终 Android 验收清单](releases/v2.1.0-android-final-acceptance.json)，前一候选及失败见 [初次验收清单](releases/v2.1.0-acceptance.json)。初次工程候选的 [发布预检 37031347112](https://github.com/Maximora-byte/swu-checkin/actions/runs/37031347112) 的三组 debug 验证另为 63 项通过；debug 和生产包分别记录，不累计冒充同一 APK 的测试数。发行构建要求干净工作区，内嵌 `assets/BUILD-INFO.json` 记录精确 commit/tree、项目与 Android 版本、锁文件摘要；验证器反查所选源码，拒绝不一致。`verify_signed_apk.py` 还检查非 debuggable、实际许可、证书、全部 ELF LOAD 与 16 KB ZIP 对齐；signed 构建和 debug CI 核对 Maven runtime 依赖集。`verify_release_device.py` 执行上述 20 项/行，并将 instrumentation 非零退出视为失败，不因打印 OK 忽略。该 0.1.1 候选当时未公开为 Release APK。
+最终包的逐行测试身份、报告摘要及字节哈希见 [最终 Android 验收清单](releases/v2.1.0-android-final-acceptance.json)，前一候选及失败见 [初次验收清单](releases/v2.1.0-acceptance.json)。初次工程候选的 [发布预检 37031347112](https://github.com/matchallcode/swu-checkin/actions/runs/37031347112) 的三组 debug 验证另为 63 项通过；debug 和生产包分别记录，不累计冒充同一 APK 的测试数。发行构建要求干净工作区，内嵌 `assets/BUILD-INFO.json` 记录精确 commit/tree、项目与 Android 版本、锁文件摘要；验证器反查所选源码，拒绝不一致。`verify_signed_apk.py` 还检查非 debuggable、实际许可、证书、全部 ELF LOAD 与 16 KB ZIP 对齐；signed 构建和 debug CI 核对 Maven runtime 依赖集。`verify_release_device.py` 执行上述 20 项/行，并将 instrumentation 非零退出视为失败，不因打印 OK 忽略。该 0.1.1 候选当时未公开为 Release APK。
 
 ### 2026-10-02 功能版验收记录
 
-[PR #38](https://github.com/Maximora-byte/swu-checkin/pull/38) 已合并，`main` commit `783932b84437a8e3c2509f24cbb7aa28fec40250` 与验收源码树一致。本机与云端使用各自记录的 APK，业务流程只使用合成认证/学校传输；公共 HTTPS 是实际网络检查。
+[PR #38](https://github.com/matchallcode/swu-checkin/pull/38) 已合并，`main` commit `783932b84437a8e3c2509f24cbb7aa28fec40250` 与验收源码树一致。本机与云端使用各自记录的 APK，业务流程只使用合成认证/学校传输；公共 HTTPS 是实际网络检查。
 
 | 环境 | 实际页大小 | 七项测试 × 三种安装状态 |
 | --- | ---: | ---: |
@@ -100,7 +100,7 @@ Windows 本机准备好官方工具链后，在仓库根目录执行：
 | 云端官方 API35，x86_64 | 4096 | 21 passed |
 | 云端官方 API35，x86_64 | 16384 | 21 passed |
 
-本机共 63 项，[云端运行 37019008427](https://github.com/Maximora-byte/swu-checkin/actions/runs/37019008427) 共 63 项；主机 Android 回归 40 passed。lint 为 0 errors / 6 版本建议 warnings，两个 APK 通过 16 KB zipalign，138 个 ELF 库的 LOAD 对齐通过。云端 16 KB 初次运行的系统桌面 ANR 遮住界面验收，整项仍记为失败；保留证据后，同一包完整重跑通过。历史失败没有改写为成功，详见 PR。
+本机共 63 项，[云端运行 37019008427](https://github.com/matchallcode/swu-checkin/actions/runs/37019008427) 共 63 项；主机 Android 回归 40 passed。lint 为 0 errors / 6 版本建议 warnings，两个 APK 通过 16 KB zipalign，138 个 ELF 库的 LOAD 对齐通过。云端 16 KB 初次运行的系统桌面 ANR 遮住界面验收，整项仍记为失败；保留证据后，同一包完整重跑通过。历史失败没有改写为成功，详见 PR。
 
 - 本机应用 SHA256：`7f677a5fedc7193cbad5c2032dbca17d0d0331229ce6a9e6e65389c8881c3050`
 - 本机测试包 SHA256：`35b0ce173dcdce79b57a21e67a9f824532e74176bae770ed9ee2bd1bd86dd99c`

@@ -90,7 +90,7 @@ swu-checkin probe --json
 
 因此，退出 `0` 不一定代表本次完成签到。调用方应区分上述本地 no-op 与业务结果；一旦存在结果，就完整解析并校验精确字段、schema、mode、status、code、message 与类型，不能用 `tail -1` 或正文正则猜测成功。中断或交互输入失败也不能假定存在 JSON。
 
-GitHub Actions 当前实现还同时要求执行 step 的 `outcome=success`、CLI 退出码为 `0`，且经过结构校验的业务码为 `1`、`2` 或 `5`。成功 JSON 配合非零退出码仍是执行失败，会走异常通知与最终失败分支；这个判定修复来自已合并的 [PR #42](https://github.com/Maximora-byte/swu-checkin/pull/42)，不属于旧 v2.0.0 tag。完整触发和通知规则见 [Actions 指南](../GITHUB_ACTIONS.md)。
+GitHub Actions 当前实现还同时要求执行 step 的 `outcome=success`、CLI 退出码为 `0`，且经过结构校验的业务码为 `1`、`2` 或 `5`。成功 JSON 配合非零退出码仍是执行失败，会走异常通知与最终失败分支；这个判定修复来自已合并的 [PR #42](https://github.com/matchallcode/swu-checkin/pull/42)，不属于旧 v2.0.0 tag。完整触发和通知规则见 [Actions 指南](../GITHUB_ACTIONS.md)。
 
 ## 状态码与进程退出码
 
@@ -163,4 +163,4 @@ Windows 桌面后端显式使用 `%LOCALAPPDATA%\SWUCheckin` 下的 DPAPI cache 
 
 ## 原生工作区与历史 Python API 归档
 
-`v3.0.0+` 已全面切换为原生 Rust 实现，原 `swu_checkin.*` Python 业务包与兼容 API 已从 `main` 移除并归档至分支 `archive/python-v2.4.1` / 标签 [`v2.4.1`](https://github.com/Maximora-byte/swu-checkin/releases/tag/v2.4.1)。在 `main` 中如需编程或脚本调用，请直接使用原生命令行入口 `swu-checkin run --json` / `swu-checkin probe --json`，或通过 Rust 工作区 crate（`crates/swu-core` 与 `crates/swu-android-ffi`）调用；CLI 与桌面/Android 运行时共用的执行锁、token cache 与状态写入契约见上文说明。
+`v3.0.0+` 已全面切换为原生 Rust 实现，原 `swu_checkin.*` Python 业务包与兼容 API 已从 `main` 移除并归档至分支 `archive/python-v2.4.1` / 标签 [`v2.4.1`](https://github.com/matchallcode/swu-checkin/releases/tag/v2.4.1)。在 `main` 中如需编程或脚本调用，请直接使用原生命令行入口 `swu-checkin run --json` / `swu-checkin probe --json`，或通过 Rust 工作区 crate（`crates/swu-core` 与 `crates/swu-android-ffi`）调用；CLI 与桌面/Android 运行时共用的执行锁、token cache 与状态写入契约见上文说明。

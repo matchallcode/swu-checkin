@@ -1,6 +1,6 @@
 # macOS 桌面预览版（`v3.1.1` Rust 原生版）
 
-这是 MatchAll 维护的 macOS 15 Rust + Slint 手动桌面预览，项目版本 **3.1.1**。Apple Silicon 与 Intel 压缩包见 **[v3.1.1](https://github.com/Maximora-byte/swu-checkin/releases/tag/v3.1.1)**，文件名保留 `preview`。采用 `ad-hoc` 签名，没有 Developer ID 或苹果公证；即使所属 Release 为正式版，macOS 附件仍是预览，首次打开可能受 Gatekeeper 限制。它不创建后台任务或修改学校接口。见 [v3.1.1 版本说明](releases/v3.1.1.md)。
+这是 MatchAll 维护的 macOS 15 Rust + Slint 手动桌面预览，项目版本 **3.1.1**。Apple Silicon 与 Intel 压缩包见 **[v3.1.1](https://github.com/matchallcode/swu-checkin/releases/tag/v3.1.1)**，文件名保留 `preview`。采用 `ad-hoc` 签名，没有 Developer ID 或苹果公证；即使所属 Release 为正式版，macOS 附件仍是预览，首次打开可能受 Gatekeeper 限制。它不创建后台任务或修改学校接口。见 [v3.1.1 版本说明](releases/v3.1.1.md)。
 
 ## 支持范围与交付
 

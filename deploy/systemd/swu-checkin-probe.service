@@ -1,6 +1,6 @@
 [Unit]
 Description=Probe SWU dormitory check-in without submitting
-Documentation=https://github.com/Maximora-byte/swu-checkin
+Documentation=https://github.com/matchallcode/swu-checkin
 After=network-online.target
 Wants=network-online.target
 ConditionPathExists=/etc/swu-checkin/credentials.env
