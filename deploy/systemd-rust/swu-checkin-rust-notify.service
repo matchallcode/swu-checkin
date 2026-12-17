@@ -1,6 +1,6 @@
 [Unit]
 Description=Send the daily SWU check-in notification
-Documentation=https://github.com/Maximora-byte/swu-checkin
+Documentation=https://github.com/matchallcode/swu-checkin
 After=network-online.target
 Wants=network-online.target
 

@@ -22,7 +22,7 @@
 适用对象：长期在线 Linux 主机（`x86_64` 或 `aarch64`，systemd 调度）。复制下面整段发给你的 Agent：
 
 ```text
-请帮我把这台 Linux 服务器上的 swu-checkin 部署（或从旧 Python 版升级）到 Maximora-byte/swu-checkin 官方最新 Rust 版 v3.1.1。请严格遵守以下要求与安全边界：
+请帮我把这台 Linux 服务器上的 swu-checkin 部署（或从旧 Python 版升级）到 matchallcode/swu-checkin 官方最新 Rust 版 v3.1.1。请严格遵守以下要求与安全边界：
 
 1. 环境侦察（只读，严禁打印敏感值）：
    - 检查 `uname -m`（只支持 x86_64 或 aarch64）、`ldd --version`、`/opt/swu-checkin*`、`/var/lib/swu-checkin*`、`/etc/systemd/system/swu-checkin*` 及当前 timer/service 状态。
@@ -30,7 +30,7 @@
    - 如果当前 `swu-checkin.service` 或 `swu-checkin-notify.service` 正在运行（active），等待其自然结束后再操作，绝不强行中断。
 
 2. 下载并双重校验 v3.1.1 原生包：
-   - 根据 `uname -m` 从 `https://github.com/Maximora-byte/swu-checkin/releases/download/v3.1.1/` 下载 `swu-checkin-3.1.1-linux-<arch>-with-ocr.tar.gz` 与 `SHA256SUMS.txt`。
+   - 根据 `uname -m` 从 `https://github.com/matchallcode/swu-checkin/releases/download/v3.1.1/` 下载 `swu-checkin-3.1.1-linux-<arch>-with-ocr.tar.gz` 与 `SHA256SUMS.txt`。
    - 先用 `sha256sum -c` 核对压缩包外层 SHA-256；解压到 `/opt/swu-checkin-releases/v3.1.1`（属主 `root:root`，权限 `0755`）后，再进入目录执行 `sha256sum -c SHA256SUMS.txt` 校验内层全部文件（含 `bin/swu-checkin`、`lib/libonnxruntime.so`、`ocr/common_old.onnx`、`ocr/charset.json`、`ocr/ocr-manifest.json`）。
    - 用 `sudo ln -sfn` + `sudo mv -Tf` 原子切换软链 `/opt/swu-checkin-rust -> /opt/swu-checkin-releases/v3.1.1`。
    - 如果是旧版升级：原 `/opt/swu-checkin` Python 目录与软链完整保留不动，方便随时秒级回滚。
@@ -64,7 +64,7 @@
 请帮我在当前 Windows x64 电脑上安装（或从旧版 v2.4.1 原地升级）swu-checkin v3.1.1 Rust 原生桌面版（目标：【Setup 安装版 / Portable 免安装版】）。请严格遵守以下要求：
 
 1. 下载与完整性校验：
-   - 从 `https://github.com/Maximora-byte/swu-checkin/releases/download/v3.1.1/` 下载对应包（`SWUCheckin-3.1.1-win-x64-Setup.exe` 与/或 `SWUCheckin-3.1.1-win-x64-Portable.zip`）及 `SHA256SUMS.txt` 到独立临时目录。
+   - 从 `https://github.com/matchallcode/swu-checkin/releases/download/v3.1.1/` 下载对应包（`SWUCheckin-3.1.1-win-x64-Setup.exe` 与/或 `SWUCheckin-3.1.1-win-x64-Portable.zip`）及 `SHA256SUMS.txt` 到独立临时目录。
    - 在 PowerShell 中校验 `Get-FileHash -Algorithm SHA256` 与 `SHA256SUMS.txt` 完全一致；若文件哈希不匹配立即终止。
    - 如果仓库在本地，运行 `scripts/windows/verify-rust-upgrade.ps1` 在隔离沙箱验证中文路径解包、OCR 模型资产（`ocr/common_old.onnx`、`ocr/charset.json`、`ocr/ocr-manifest.json`）、`CompanyName=MatchAll` 和 `--self-test`。
 
@@ -89,7 +89,7 @@
 ```text
 请帮我在当前 macOS 15 设备上验证并放置 swu-checkin v3.1.1 Rust 原生预览包。严格遵守安全边界：
 
-1. 检查本机架构 `uname -m`（`arm64` 或 `x86_64`），从 `https://github.com/Maximora-byte/swu-checkin/releases/download/v3.1.1/` 下载对应架构的 `SWUCheckin-3.1.1-macos15-<arch>-preview.zip`（以及按需 `swu-checkin-3.1.1-macos15-<arch>.tar.gz`）和 `SHA256SUMS.txt`。
+1. 检查本机架构 `uname -m`（`arm64` 或 `x86_64`），从 `https://github.com/matchallcode/swu-checkin/releases/download/v3.1.1/` 下载对应架构的 `SWUCheckin-3.1.1-macos15-<arch>-preview.zip`（以及按需 `swu-checkin-3.1.1-macos15-<arch>.tar.gz`）和 `SHA256SUMS.txt`。
 2. 执行 `shasum -a 256 -c` 核对所下载文件哈希完全一致。
 3. 使用 `ditto -x -k`（不要用普通 unzip 以免丢失资源属性/符号链接语义）解压 `.app`。
 4. 执行离线校验（不访问学校、不读取系统钥匙串）：
@@ -107,9 +107,9 @@
 适用对象：无自备 Linux 主机的用户。把这段话连同你的 Fork 仓库地址发给 Agent：
 
 ```text
-请帮我按 Maximora-byte/swu-checkin v3.1.1 的 GitHub Actions 方案检查/配置我的 fork 仓库（地址：【你的 fork URL】）：
+请帮我按 matchallcode/swu-checkin v3.1.1 的 GitHub Actions 方案检查/配置我的 fork 仓库（地址：【你的 fork URL】）：
 
-1. 核对我的 fork `.github/workflows/checkin.yml` 已同步到 Maximora-byte/swu-checkin `v3.1.1` Rust 原生版本（每天北京时间 21:10 / 21:29 / 21:45 运行，自动从 Maximora-byte/swu-checkin 下载 `with-ocr` Linux Rust CLI 并执行双层 SHA-256 校验，无需安装 Python/uv）。
+1. 核对我的 fork `.github/workflows/checkin.yml` 已同步到 matchallcode/swu-checkin `v3.1.1` Rust 原生版本（每天北京时间 21:10 / 21:29 / 21:45 运行，自动从 matchallcode/swu-checkin 下载 `with-ocr` Linux Rust CLI 并执行双层 SHA-256 校验，无需安装 Python/uv）。
 2. 检查我需要配置的 GitHub Secrets 清单（你只检查配置名称指导我自己去 GitHub Settings → Secrets 填写，不要要求我把密码发给你）：
    - 单账号必填：`SWU_USERNAME`、`SWU_PASSWORD`（或临时应急令牌 `SWU_TOKEN`）
    - 多账号示例：指导我修改 `matrix.account`（`name` 用脱敏代号如 `"账号1"` / `"账号2"`，切勿写学号或真名）

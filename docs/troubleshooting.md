@@ -170,7 +170,7 @@ JSON 中 `code` 与进程退出码是不同概念；code 2 的英文名称为 `a
 
 GitHub cron 不保证准点。先查看 workflow 的实际开始时间，不要把排队延迟当成脚本未触发；仓库现有 workflow 的手动触发也会执行正式签到，并没有 probe 模式；具体触发与通知规则见 [GitHub Actions 指南](../GITHUB_ACTIONS.md)。严格时间窗口应选择合适的常在线运行环境，任何部署仍受网络和学校服务影响。
 
-当前 workflow 已修复“成功业务 JSON 配合非零退出码仍显示正常”的判定边界。只有执行 step 成功、CLI 退出 `0` 且结构校验后的正式业务码为 `1`、`2` 或 `5`，才跳过异常通知并让最终检查通过。任何一项不成立，均按异常处理；邮件缺少配置或发送失败不会改写签到的失败结论。旧 v2.0.0 tag 未包含 [PR #42](https://github.com/Maximora-byte/swu-checkin/pull/42)，升级 fork 时应同步完整 workflow 与源码，而不是只拷贝 JSON 解析器。
+当前 workflow 已修复“成功业务 JSON 配合非零退出码仍显示正常”的判定边界。只有执行 step 成功、CLI 退出 `0` 且结构校验后的正式业务码为 `1`、`2` 或 `5`，才跳过异常通知并让最终检查通过。任何一项不成立，均按异常处理；邮件缺少配置或发送失败不会改写签到的失败结论。旧 v2.0.0 tag 未包含 [PR #42](https://github.com/matchallcode/swu-checkin/pull/42)，升级 fork 时应同步完整 workflow 与源码，而不是只拷贝 JSON 解析器。
 
 ## Telegram 汇总失败或超时
 
@@ -214,7 +214,7 @@ Get-ScheduledTask -TaskName "SWUCheckin-Daily"
 
 Issue 至少包含版本或 commit SHA、系统与 Python 版本、部署方式、业务状态码、exit code、命令模式、稳定复现步骤，以及固定阶段、字段名/类型、HTTP 状态或异常类型等脱敏信息。
 
-提交入口：[Maximora-byte/swu-checkin/issues](https://github.com/Maximora-byte/swu-checkin/issues)。
+提交入口：[matchallcode/swu-checkin/issues](https://github.com/matchallcode/swu-checkin/issues)。
 
 ## macOS 预览与钥匙串
 
@@ -246,4 +246,4 @@ Issue 至少包含版本或 commit SHA、系统与 Python 版本、部署方式�
 1. 按 [systemd 部署](../DEPLOYMENT.md) 只读查看签到状态、通知 timer 和通知 service 的日志；只保留时间、固定提示和退出码，勿贴原始 OpenClaw stdout/stderr、目标或凭据。
 2. 在自己的受保护配置中核对目标、通道、账号和 OpenClaw 可用性；`--sync-notify` 只验证配置语法与目标非空，不验证真实送达。
 3. 非零退出、超时或停止阶段等待残留进程都不能单独证明“未送达”，也不能据此归因学校、Telegram 或 OpenClaw 的具体内部问题。先核实收件端，勿删除标记强行补发、连续重启或放宽服务权限。
-4. 上述核对基线尚无完整进程组清理和新增白名单诊断。同日核对时，[Issue #56](https://github.com/Maximora-byte/swu-checkin/issues/56) 仍开放，[PR #57](https://github.com/Maximora-byte/swu-checkin/pull/57) 为未合并。后续须重查 PR 状态；离线修复验证或代码合并都不证明生产已升级或根因已查明。
+4. 上述核对基线尚无完整进程组清理和新增白名单诊断。同日核对时，[Issue #56](https://github.com/matchallcode/swu-checkin/issues/56) 仍开放，[PR #57](https://github.com/matchallcode/swu-checkin/pull/57) 为未合并。后续须重查 PR 状态；离线修复验证或代码合并都不证明生产已升级或根因已查明。

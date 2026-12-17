@@ -1,6 +1,6 @@
 # 快速上手（`v3.1.1`）
 
-自 `v3.0.0` 起，命令行推荐直接使用 **[Releases](https://github.com/Maximora-byte/swu-checkin/releases/latest)** 发布的独立 Rust 原生二进制，无需在本机安装 Python、`uv` 或 `ddddocr`。
+自 `v3.0.0` 起，命令行推荐直接使用 **[Releases](https://github.com/matchallcode/swu-checkin/releases/latest)** 发布的独立 Rust 原生二进制，无需在本机安装 Python、`uv` 或 `ddddocr`。
 
 - 想由 AI Agent 自动帮你安装与体检：见 **[AI Agent 辅助部署指南](agent-deployment.md)**
 - Windows 桌面 / 免安装版：见 [Windows 桌面版](windows-desktop.md) 或 [Windows 免安装 ZIP](windows-portable.md)
@@ -11,7 +11,7 @@
 
 ### 方式 A（推荐）：下载官方 Rust 原生 CLI 发行包
 
-从 [v3.1.1 Release](https://github.com/Maximora-byte/swu-checkin/releases/latest) 下载与系统架构匹配的压缩包及 `SHA256SUMS.txt`：
+从 [v3.1.1 Release](https://github.com/matchallcode/swu-checkin/releases/latest) 下载与系统架构匹配的压缩包及 `SHA256SUMS.txt`：
 
 - Linux `x86_64` / `aarch64`：`swu-checkin-3.1.1-linux-<arch>-with-ocr.tar.gz`（含本地验证码识别与 `libonnxruntime.so`，`≤ 25 MiB`）或 `no-ocr.tar.gz`（`≤ 6 MiB`）；
 - macOS 15：`swu-checkin-3.1.1-macos15-{arm64,x86_64}.tar.gz`；
@@ -29,7 +29,7 @@ mkdir -p ./swu-cli && tar -xzf swu-checkin-3.1.1-linux-x86_64-with-ocr.tar.gz -C
 ### 方式 B：从源码构建 / 开发运行（Rust 原生工作区）
 
 ```bash
-git clone https://github.com/Maximora-byte/swu-checkin.git
+git clone https://github.com/matchallcode/swu-checkin.git
 cd swu-checkin
 git checkout v3.1.1
 
@@ -37,7 +37,7 @@ git checkout v3.1.1
 cargo run --locked -p swu-cli -- --help
 ```
 
-> 历史 Python 参考实现已归档至分支 `archive/python-v2.4.1` 与标签 `v2.4.1`。项目不发布到 PyPI 或 crates.io；请始终从 [Maximora-byte/swu-checkin](https://github.com/Maximora-byte/swu-checkin) 获取源码和发行产物。
+> 历史 Python 参考实现已归档至分支 `archive/python-v2.4.1` 与标签 `v2.4.1`。项目不发布到 PyPI 或 crates.io；请始终从 [matchallcode/swu-checkin](https://github.com/matchallcode/swu-checkin) 获取源码和发行产物。
 
 ## 2. 运行只读检查
 
@@ -95,6 +95,6 @@ swu-checkin status --file "$PWD/status.json"
 
 ## 5. 升级检查
 
-1. 查看 [Releases](https://github.com/Maximora-byte/swu-checkin/releases) 说明并校验新包 `SHA256SUMS.txt`；
+1. 查看 [Releases](https://github.com/matchallcode/swu-checkin/releases) 说明并校验新包 `SHA256SUMS.txt`；
 2. 不要把新版本二进制与旧版 `libonnxruntime.so` / `ocr/` 或不同版本的 systemd unit 混用；
 3. 替换后依次执行 `swu-checkin --version`、`swu-checkin doctor` 与 `swu-checkin probe` 验证只读链路。

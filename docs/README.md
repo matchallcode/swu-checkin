@@ -1,6 +1,6 @@
 # 文档中心
 
-文档核对日期：2026-12-11。当前最新稳定版为 Rust 原生重写正式版 **[v3.1.1](releases/v3.1.1.md)**（CAS OAuth 直连重定向登录修复与依赖安全更新版；Android **`2.0.3 / versionCode=14`**），此前 [v3.1.0](releases/v3.1.0.md) 为纯协议钉钉扫码与浏览器 Cookie 兜底版、[v3.0.1](releases/v3.0.1.md) 为 CAS Cookie `Expires` 补丁修复版、[v3.0.0](releases/v3.0.0.md) 为首个全端切换版本；末代 Python 源码与文档已归档于分支 `archive/python-v2.4.1` 与标签 [`v2.4.1`](https://github.com/Maximora-byte/swu-checkin/releases/tag/v2.4.1)（[发行说明](releases/v2.4.1.md)），此前 Rust 预发布见 [rust-v2.4.1-pre.1](releases/rust-v2.4.1-pre.1.md)。`main` 当前为纯 Rust 原生工作区与轻量 Python CI/发布脚本；历史发行说明保留当时版本和验收范围，不作为新包或生产部署的证明。
+文档核对日期：2026-12-11。当前最新稳定版为 Rust 原生重写正式版 **[v3.1.1](releases/v3.1.1.md)**（CAS OAuth 直连重定向登录修复与依赖安全更新版；Android **`2.0.3 / versionCode=14`**），此前 [v3.1.0](releases/v3.1.0.md) 为纯协议钉钉扫码与浏览器 Cookie 兜底版、[v3.0.1](releases/v3.0.1.md) 为 CAS Cookie `Expires` 补丁修复版、[v3.0.0](releases/v3.0.0.md) 为首个全端切换版本；末代 Python 源码与文档已归档于分支 `archive/python-v2.4.1` 与标签 [`v2.4.1`](https://github.com/matchallcode/swu-checkin/releases/tag/v2.4.1)（[发行说明](releases/v2.4.1.md)），此前 Rust 预发布见 [rust-v2.4.1-pre.1](releases/rust-v2.4.1-pre.1.md)。`main` 当前为纯 Rust 原生工作区与轻量 Python CI/发布脚本；历史发行说明保留当时版本和验收范围，不作为新包或生产部署的证明。
 
 ## 用户与部署文档
 
@@ -35,6 +35,6 @@
 - [开发、CI 与发布](development.md)：Rust 原生工作区 + 轻量 Python 构建/发布工具结构、离线测试、质量门禁与发布流程
 - [贡献指南](../CONTRIBUTING.md)
 
-当前源码面向 **[v3.1.1](https://github.com/Maximora-byte/swu-checkin/releases/tag/v3.1.1)**，开发者统一为 MatchAll，交付 Windows x64（Setup/Portable）、Linux `x86_64`/`aarch64`（`no-ocr`/`with-ocr`）、Android `2.0.3`（持久签名正式 APK）与 macOS 15 双架构预览（`.app` + CLI）。实际最新公开版以 [Latest Release](https://github.com/Maximora-byte/swu-checkin/releases/latest) 为准。
+当前源码面向 **[v3.1.1](https://github.com/matchallcode/swu-checkin/releases/tag/v3.1.1)**，开发者统一为 MatchAll，交付 Windows x64（Setup/Portable）、Linux `x86_64`/`aarch64`（`no-ocr`/`with-ocr`）、Android `2.0.3`（持久签名正式 APK）与 macOS 15 双架构预览（`.app` + CLI）。实际最新公开版以 [Latest Release](https://github.com/matchallcode/swu-checkin/releases/latest) 为准。
 
 Windows 仍未获得 Authenticode 签名；macOS 为 ad-hoc 签名、未公证预览。Android 正式包使用受保护的持久密钥，CI debug 包只供测试。2026-12-04 晚间已完成主服务器 `aarch64` Rust 实跑闭环（`probe`、`21:45` 定时与 `status.json` 互通通知）；跨平台实机验收进度以发行说明和包内清单为准。部署时不要把不同版本的源码、二进制与 systemd unit 混用。

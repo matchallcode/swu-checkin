@@ -1,6 +1,6 @@
 # Windows 桌面版
 
-Windows x64 桌面版由 MatchAll 维护，项目当前正式版本 **3.1.1**；安装器与免安装 ZIP 见 [v3.1.1](https://github.com/Maximora-byte/swu-checkin/releases/tag/v3.1.1)。桌面端自 `3.0.0` 起已切换为纯 Rust + Slint `1.16.1` 原生应用，内置 `ddddocr 1.6.1` 模型与 ONNX Runtime `1.23.2` 动态库，无需 Python、uv 或 Tcl/Tk 环境，安装器默认仅为当前用户安装。Windows 包尚未获得 Authenticode 签名，干净 Windows 10/11 实机覆盖有限；不要把云端构建和 GUI smoke 当作所有用户环境保证。见 [v3.1.1 版本说明](releases/v3.1.1.md)。
+Windows x64 桌面版由 MatchAll 维护，项目当前正式版本 **3.1.1**；安装器与免安装 ZIP 见 [v3.1.1](https://github.com/matchallcode/swu-checkin/releases/tag/v3.1.1)。桌面端自 `3.0.0` 起已切换为纯 Rust + Slint `1.16.1` 原生应用，内置 `ddddocr 1.6.1` 模型与 ONNX Runtime `1.23.2` 动态库，无需 Python、uv 或 Tcl/Tk 环境，安装器默认仅为当前用户安装。Windows 包尚未获得 Authenticode 签名，干净 Windows 10/11 实机覆盖有限；不要把云端构建和 GUI smoke 当作所有用户环境保证。见 [v3.1.1 版本说明](releases/v3.1.1.md)。
 
 历史里程碑参考：Python 基线阶段（`2.4.1`）及 Rust `PR #104` / `rust-v2.4.1-pre.1` 阶段已完成 `windows-desktop-rust.yml` 的 Inno Setup / Portable 构建、`--self-test`、计划任务冒烟、隔离安装/卸载及从 Python `v2.4.1` 原地升级校验。每个记录只证明对应源码 commit 的检查结果，不构成学校认证、Windows 10/11 全面支持或未来候选 tag 资产的保证。
 
@@ -103,7 +103,7 @@ Windows x64 桌面版由 MatchAll 维护，项目当前正式版本 **3.1.1**；
 5. 从旧版 `2.4.1` 原地升级后路径与 DPAPI 配置正确保留；卸载只删除 `SWUCheckin-Desktop`、不影响旧任务或其他任务，用户设置默认保留
 6. 未签名安装包可能触发 SmartScreen/安全软件提示；本项目不建议关闭系统防护或绕过安全警告，发布者应建立可信签名与分发渠道
 
-实现参考：[Slint 文档](https://slint.dev/docs)、[Inno Setup 非管理员安装](https://jrsoftware.org/ishelp/topic_setup_privilegesrequired.htm)。正式下载入口以本仓库 [Releases](https://github.com/Maximora-byte/swu-checkin/releases) 为准。
+实现参考：[Slint 文档](https://slint.dev/docs)、[Inno Setup 非管理员安装](https://jrsoftware.org/ishelp/topic_setup_privilegesrequired.htm)。正式下载入口以本仓库 [Releases](https://github.com/matchallcode/swu-checkin/releases) 为准。
 
 ## 体积审查
 

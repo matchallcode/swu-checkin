@@ -2,14 +2,14 @@
 
 GitHub Actions 适合没有长期在线主机的用户，但 scheduled workflow **不保证准点**。公共 runner 可能延迟数分钟到数十分钟；时间窗口严格时请使用 [Linux systemd 部署](DEPLOYMENT.md) 或 [Windows 桌面版](docs/windows-desktop.md)。也可参考 [AI Agent 辅助部署指南](docs/agent-deployment.md) 让 Agent 协助核对仓库配置。
 
-本指南适用于 [Maximora-byte/swu-checkin](https://github.com/Maximora-byte/swu-checkin) 的 [`.github/workflows/checkin.yml`](.github/workflows/checkin.yml)（**`v3.1.1`**）。它会在 `ubuntu-24.04` Runner 上自动下载经过双重 `SHA-256` 校验的 Linux `x86_64` Rust CLI（默认 `with-ocr`），**无需在 Runner 中安装 Python、`uv` 或 pip 依赖**。它执行正式签到，请勿把真实凭据写进 YAML。
+本指南适用于 [matchallcode/swu-checkin](https://github.com/matchallcode/swu-checkin) 的 [`.github/workflows/checkin.yml`](.github/workflows/checkin.yml)（**`v3.1.1`**）。它会在 `ubuntu-24.04` Runner 上自动下载经过双重 `SHA-256` 校验的 Linux `x86_64` Rust CLI（默认 `with-ocr`），**无需在 Runner 中安装 Python、`uv` 或 pip 依赖**。它执行正式签到，请勿把真实凭据写进 YAML。
 
 ## 工作方式
 
 - 每天北京时间 21:10、21:29、21:45 各触发一次（UTC `13:10`、`13:29`、`13:45`）；
 - 支持 `workflow_dispatch` 手动触发（可选指定 `release_tag` 默认 `v3.1.1`，与 `variant` 默认 `with-ocr` / 可选 `no-ocr`）；
 - 单个 workflow 可通过 matrix 并行处理多个账号；
-- 下载来源默认为 `Maximora-byte/swu-checkin`（可通过仓库变量 `SWU_RUST_CLI_REPO` / `SWU_RUST_CLI_TAG` 覆盖），下载后校验外层与解压内层全量 `SHA256SUMS.txt`；
+- 下载来源默认为 `matchallcode/swu-checkin`（可通过仓库变量 `SWU_RUST_CLI_REPO` / `SWU_RUST_CLI_TAG` 覆盖），下载后校验外层与解压内层全量 `SHA256SUMS.txt`；
 - Rust CLI 执行 `swu-checkin run --json` 输出 schema v1 JSON，由自带 `swu-checkin actions-result` 严格校验后才判断成功；
 - 仅执行 step 成功、CLI 退出码为 0、有效 JSON 状态为 `1 / 2 / 5` 三者同时成立，才视为正常终态；其余组合进入失败/邮件通知路径。
 
@@ -17,7 +17,7 @@ GitHub Actions 适合没有长期在线主机的用户，但 scheduled workflow 
 
 ## 1. Fork 并启用 workflow
 
-1. Fork [Maximora-byte/swu-checkin](https://github.com/Maximora-byte/swu-checkin) 到自己的账号；
+1. Fork [matchallcode/swu-checkin](https://github.com/matchallcode/swu-checkin) 到自己的账号；
 2. 打开 fork 的 **Actions** 页面；
 3. 如果 GitHub 显示 workflow 被禁用，点击 **I understand my workflows, go ahead and enable them**；
 4. 在 **自动签到** workflow 页面确认存在 **Run workflow**。
@@ -89,4 +89,4 @@ matrix:
 - “汇总签到执行结果”要求 step `outcome == success`、CLI `exit_code == 0` 且状态码为 `1 / 2 / 5` 才记成功；邮件送达不会掩盖签到失败；
 - 停用方法：**Actions → 自动签到 → Disable workflow**。
 
-遇到 `CONFIG_ERROR` / 状态 `3` / 状态 `4` / `cron` 延迟排查见 [故障排查](docs/troubleshooting.md)，问题反馈请附版本号、状态码与脱敏结构信息提交至 [Issues](https://github.com/Maximora-byte/swu-checkin/issues)。
+遇到 `CONFIG_ERROR` / 状态 `3` / 状态 `4` / `cron` 延迟排查见 [故障排查](docs/troubleshooting.md)，问题反馈请附版本号、状态码与脱敏结构信息提交至 [Issues](https://github.com/matchallcode/swu-checkin/issues)。

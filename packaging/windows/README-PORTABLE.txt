@@ -8,7 +8,7 @@ SWU Checkin · Windows x64 免安装版
 
 开始使用
 --------
-1. 只从 https://github.com/Maximora-byte/swu-checkin 下载，核对可信渠道的 SHA256。
+1. 只从 https://github.com/matchallcode/swu-checkin 下载，核对可信渠道的 SHA256。
 2. 右键 ZIP →“全部解压缩”，放到当前用户可访问的本地目录。
 3. 打开解压后的 SWUCheckin 文件夹，双击 SWUCheckin.exe（或使用同目录 swu-checkin.exe CLI）。
    必须保留整个文件夹（包括 onnxruntime.dll、ocr/、build-info/ 与 LICENSE）。不要只复制单个 EXE，不要在 ZIP 预览中运行。
@@ -21,7 +21,7 @@ SWU Checkin · Windows x64 免安装版
 本说明随当前源码构建的 Portable.zip 分发；历史早期压缩包不包含所有后续改动。
 当前 Rust/Windows 版本为 3.1.1，仍须核对包内 commit 和 SHA256。
 本说明的更新不会替换既有 Release ZIP；使用已下载版本时以其包内来源和说明为准。
-当前发行与平台限制：https://github.com/Maximora-byte/swu-checkin/releases/tag/v3.1.1
+当前发行与平台限制：https://github.com/matchallcode/swu-checkin/releases/tag/v3.1.1
 
 账号、数据与“便携”的边界
 ----------------------
@@ -61,5 +61,5 @@ TOOLCHAIN.txt 记录构建工具链；LICENSE-INVENTORY.json 列出原文来源�
 项目、Slint UI、Rust 依赖、ONNX Runtime 与 ddddocr OCR 模型的许可保留在包内（build-info/licenses/）。
 构建和发布预检会拒绝缺失或被修改的许可文件。再分发请保留整个包。
 
-完整说明：https://github.com/Maximora-byte/swu-checkin/blob/main/docs/windows-portable.md
-故障反馈：https://github.com/Maximora-byte/swu-checkin/issues
+完整说明：https://github.com/matchallcode/swu-checkin/blob/main/docs/windows-portable.md
+故障反馈：https://github.com/matchallcode/swu-checkin/issues
